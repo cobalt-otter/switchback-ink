@@ -2,7 +2,7 @@
 
 **把喜欢的路线做成海报，自己决定分享哪一段。**
 
-[打开工作室](https://cobalt-otter.github.io/switchback-ink/) · [下载离线 HTML](https://github.com/cobalt-otter/switchback-ink/releases/latest/download/switchback-ink.html) · [试用合成 GPX](examples/silver-pass.gpx) · [English](README.md)
+[打开工作室](https://cobalt-otter.github.io/switchback-ink/) · [看分段演示](https://cobalt-otter.github.io/switchback-ink/tour/zh.html) · [下载离线 HTML](https://github.com/cobalt-otter/switchback-ink/releases/latest/download/switchback-ink.html) · [试用合成 GPX](examples/silver-pass.gpx) · [English](README.md)
 
 [![Switchback Ink 工作室，展示虚构的 Silver Pass 路线、朱红与靛蓝色的山景海报、海拔剖面和四种配色](docs/studio.png)](https://cobalt-otter.github.io/switchback-ink/)
 

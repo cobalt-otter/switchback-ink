@@ -2,7 +2,7 @@
 
 **Make a print of a route you love. Choose how much of the trail goes with it.**
 
-[Open the studio](https://cobalt-otter.github.io/switchback-ink/) · [Download the offline HTML](https://github.com/cobalt-otter/switchback-ink/releases/latest/download/switchback-ink.html) · [Try the synthetic GPX](examples/silver-pass.gpx) · [简体中文](README.zh-CN.md)
+[Open the studio](https://cobalt-otter.github.io/switchback-ink/) · [Watch the quick tour](https://cobalt-otter.github.io/switchback-ink/tour/) · [Download the offline HTML](https://github.com/cobalt-otter/switchback-ink/releases/latest/download/switchback-ink.html) · [Try the synthetic GPX](examples/silver-pass.gpx) · [简体中文](README.zh-CN.md)
 
 [![Switchback Ink showing the fictional Silver Pass route, illustrated in vermilion and indigo, with its elevation profile and four print palettes](docs/studio.png)](https://cobalt-otter.github.io/switchback-ink/)
 
