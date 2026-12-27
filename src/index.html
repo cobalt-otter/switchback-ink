@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <title>Switchback Ink · Route poster studio</title>
+    <link rel="icon" href="data:," />
+    <style id="bundle-style">
+      /* STYLES */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#ef522e" />
+          <path fill="#fff" d="M4 29 16 8l6 10 4-6 10 17H19l6-5h4l-3-5-5 7-5-10-7 13Z" /></svg
+        >Switchback Ink
+      </div>
+      <div class="menu">
+        <button
+          id="project"
+          aria-expanded="false"
+          aria-controls="project-list"
+          aria-label="Project menu"
+        >
+          <i data-icon="folder"></i><span id="project-title">Silver Pass</span
+          ><i data-icon="chevron"></i>
+        </button>
+        <div id="project-list" hidden>
+          <button id="save"><i data-icon="save"></i>Save private project</button>
+          <p>Includes every original location. Keep private.</p>
+          <button id="open"><i data-icon="folder"></i>Open project or route</button>
+          <hr />
+          <button id="demo"><i data-icon="mountain"></i>Load sample route</button>
+          <button id="sample"><i data-icon="download"></i>Get example GPX</button>
+          <button id="offline"><i data-icon="download"></i>Get offline app</button>
+          <button id="about"><i data-icon="info"></i>Help &amp; credits</button>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <div class="history">
+        <button id="undo" title="Undo (⌘/Ctrl Z)" aria-label="Undo">
+          <i data-icon="undo"></i>
+        </button>
+        <button id="redo" title="Redo (⌘/Ctrl Shift Z)" aria-label="Redo">
+          <i data-icon="redo"></i>
+        </button>
+      </div>
+      <button
+        class="btn"
+        id="import"
+        aria-label="Import GPX, GeoJSON or project"
+        title="Open GPX, GeoJSON or .ink.json"
+      >
+        <i data-icon="upload"></i><span>Import</span>
+      </button>
+      <input hidden type="file" id="files" accept=".gpx,.xml,.geojson,.json" />
+      <button class="btn primary" id="export" aria-label="Export">
+        <i data-icon="download"></i><span>Export</span>
+      </button>
+    </header>
+    <main>
+      <section id="workspace" aria-label="Poster workspace">
+        <div id="canvas">
+          <div class="tools">
+            <div class="status"><i data-icon="privacy"></i> Public preview</div>
+            <span id="sample-flag">Sample route</span>
+            <div class="spacer"></div>
+            <div class="zoom">
+              <button id="less" aria-label="Zoom out"><i data-icon="minus"></i></button
+              ><button id="fit" title="Fit to workspace">Fit</button
+              ><button id="more" aria-label="Zoom in"><i data-icon="plus"></i></button>
+            </div>
+            <button id="focus" title="Focus mode (F)" aria-label="Focus mode">
+              <i data-icon="expand"></i>
+            </button>
+          </div>
+          <div id="viewport">
+            <div id="sheet">
+              <div id="print"></div>
+              <div id="cursor" hidden></div>
+            </div>
+            <div id="empty" hidden>
+              <i data-icon="privacy"></i>
+              <h2>No visible route</h2>
+              <p>Reduce a trim or move an exclusion zone.</p>
+              <button class="btn" id="adjust">Adjust privacy</button>
+            </div>
+          </div>
+        </div>
+        <section id="elevation">
+          <div class="row">
+            <h2><i data-icon="mountain"></i>Elevation profile</h2>
+            <div id="summary"></div>
+            <div id="reading" hidden></div>
+          </div>
+          <div
+            id="profile"
+            tabindex="0"
+            role="slider"
+            aria-label="Explore public route by distance"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="chart"></div>
+            <div id="rule" hidden></div>
+          </div>
+        </section>
+      </section>
+      <aside>
+        <nav aria-label="Editor">
+          <button data-tab="design" aria-pressed="true"><i data-icon="design"></i>Design</button>
+          <button data-tab="story" aria-pressed="false"><i data-icon="story"></i>Story</button>
+          <button data-tab="privacy" aria-pressed="false">
+            <i data-icon="privacy"></i>Privacy<span id="active-dot" hidden></span>
+          </button>
+        </nav>
+        <div class="inspector">
+          <section id="design">
+            <h2>Poster style</h2>
+            <div id="themes"></div>
+            <hr />
+            <h2>Format</h2>
+            <div class="segmented" id="formats"></div>
+            <hr />
+            <h2>Route line</h2>
+            <div id="colors"></div>
+            <div class="row control">
+              <label for="width">Weight</label
+              ><input id="width" type="range" min="3" max="14" /><output for="width"></output>
+            </div>
+            <hr />
+            <label class="row switch">Show statistics<input type="checkbox" id="stats" /></label>
+            <details>
+              <summary>Route framing<i data-icon="chevron"></i></summary>
+              <div class="row control">
+                <label for="scale">Size</label
+                ><input type="range" min="45" max="100" id="scale" /><output for="scale"></output>
+              </div>
+              <div class="row control">
+                <label for="rotation">Rotate</label
+                ><input type="range" min="-180" max="180" id="rotation" /><output
+                  for="rotation"
+                ></output>
+              </div>
+              <button id="reset-frame" class="link">Reset framing</button>
+            </details>
+          </section>
+          <section id="story" hidden>
+            <h2>Poster text</h2>
+            <label class="field"
+              >Title<input
+                type="text"
+                maxlength="42"
+                id="title"
+                placeholder="Untitled trail"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+            <label class="field"
+              >Subtitle<input
+                type="text"
+                maxlength="64"
+                id="subtitle"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+            <h2>Units</h2>
+            <div class="segmented">
+              <button data-unit="km">Metric</button><button data-unit="mi">Imperial</button>
+            </div>
+            <hr />
+            <h2>Field notes</h2>
+            <p>
+              Write a story to download with the public stats as plain text. Notes stay off the
+              poster.
+            </p>
+            <textarea
+              id="notes"
+              rows="6"
+              maxlength="1200"
+              aria-label="Field notes"
+              placeholder="The climb, the weather, the view…"
+              spellcheck="false"
+            ></textarea>
+            <div id="chapters"></div>
+            <button class="btn full" id="read-story"><i data-icon="story"></i>Preview story</button>
+            <p>Check any text you add for private details before sharing.</p>
+          </section>
+          <section id="privacy" hidden>
+            <h2>Public track</h2>
+            <p id="retained"></p>
+            <p id="zone-notice" role="status"></p>
+            <label id="track-field" class="field">Source track<select id="track"></select></label>
+            <hr />
+            <h2>Trim ends <small>Metres</small></h2>
+            <div id="trims"></div>
+            <p id="trim-error" hidden role="alert">
+              Enter whole metres using digits only. Use 0 for no trim. The maximum is
+              100,000,000,000 m.
+            </p>
+            <p id="trim-help">
+              Whole metres along the selected route. A loop can return to the same place.
+            </p>
+            <hr />
+            <div class="row">
+              <h2>Exclusion zones</h2>
+              <button id="add-zone" class="btn sm"><i data-icon="plus"></i>Add zone</button>
+            </div>
+            <p>
+              Private map · Tap the route to place or move the selected zone. Edges touching a
+              circle are removed in full. Use Start or Finish to place a zone exactly at either end
+              of the original selection.
+            </p>
+            <div id="zone-map" aria-label="Private original route with exclusion zones"></div>
+            <div id="zones"></div>
+            <button id="reset-privacy" class="link">Clear all masks</button>
+            <hr />
+            <p>
+              Times, names and source metadata are always removed. GPX keeps exact visible
+              coordinates. A route may still reveal places.
+            </p>
+          </section>
+        </div>
+        <footer>
+          <button id="help"><i data-icon="lock"></i>Local only</button
+          ><a
+            href="https://github.com/cobalt-otter/switchback-ink"
+            rel="noopener noreferrer"
+            target="_blank"
+            >GitHub <i data-icon="share"></i
+          ></a>
+        </footer>
+      </aside>
+    </main>
+    <dialog
+      id="endpoint-choice"
+      aria-labelledby="endpoint-heading"
+      aria-describedby="endpoint-help"
+    >
+      <h2 id="endpoint-heading">Which endpoint?</h2>
+      <p id="endpoint-help">
+        Several endpoints overlap on this map. Choose where to centre the zone. To hide both ends,
+        place a zone at each.
+      </p>
+      <div id="endpoint-list"></div>
+      <div id="endpoint-pages" class="row" hidden>
+        <button class="btn sm" id="endpoint-prev">Previous</button>
+        <span id="endpoint-page" role="status"></span>
+        <button class="btn sm" id="endpoint-next">Next</button>
+      </div>
+      <button id="endpoint-cancel" class="btn full" autofocus>Cancel</button>
+    </dialog>
+    <dialog id="share" aria-labelledby="share-heading">
+      <div class="row">
+        <h2 id="share-heading">Export</h2>
+        <button class="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div class="segmented">
+        <button data-kind="png">PNG</button><button data-kind="svg">SVG</button
+        ><button data-kind="gpx">GPX</button><button data-kind="story">Story</button>
+      </div>
+      <div id="preview"></div>
+      <div id="file-detail"></div>
+      <p id="warning"></p>
+      <label class="consent" hidden
+        ><input type="checkbox" id="consent" />I understand that GPX shares precise
+        locations.</label
+      >
+      <button id="download" class="btn primary full">Download</button>
+      <p role="alert" id="download-error"></p>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-heading">
+      <div class="row">
+        <h2 id="guide-heading">Switchback Ink <small>0.1.0</small></h2>
+        <button class="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <h3>A private route studio</h3>
+      <p>
+        Import or drop a GPX 1.0/1.1 track, GeoJSON LineString or MultiLineString. Up to 16 MiB,
+        100,000 fixes, 64 tracks and 50,000 segments. Use WGS84 within ±85° latitude and 6° per
+        axis. Elevation is optional. Silver Pass is synthetic.
+      </p>
+      <p>
+        Use the project menu next to the logo to save before closing or importing. Private .ink.json
+        files contain the full original geometry, edits and masks. Never share them. There is no
+        autosave or cloud storage.
+      </p>
+      <h3>Check the public preview</h3>
+      <p>
+        Use Privacy to trim the combined track, then add circles over sensitive places. The small
+        private map still shows the original. Zones stay in place when changing tracks. An off-track
+        centre may still cover nearby edges. Use a zone’s Start or Finish button, or press Home or
+        End on its Along slider to move it to the selected route’s original endpoint. Removed
+        sections have no connecting line. Some viewers may join segments, so check the destination.
+      </p>
+      <p>
+        The illustration is decorative. The route uses a local projection. Distances are spherical
+        estimates. Ascent adds every positive elevation change, including noise. Elevation stats
+        need complete data. No export guarantees anonymity.
+      </p>
+      <h3>Explore</h3>
+      <p>
+        Scrub the elevation graph or route. With the graph focused, use arrows, Home or End. F
+        toggles focus, Esc exits, and Ctrl/⌘ Z undoes edits. Add Shift to redo.
+      </p>
+      <details>
+        <summary>Open source &amp; credits<i data-icon="chevron"></i></summary>
+        <pre id="notices"></pre>
+      </details>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="drop" hidden>Drop a GPX, GeoJSON or private project here</div>
+    <script>
+      /* APP */
+    </script>
+  </body>
+</html>
