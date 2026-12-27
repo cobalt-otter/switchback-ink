@@ -1,8 +1,0 @@
-node_modules/
-dist/
-.test-output/
-.DS_Store
-*.ink.json
-*.geojson
-*.gpx
-!examples/*.gpx
