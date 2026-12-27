@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111419">
+  <title>Switchback Ink · Quick tour</title>
+  <meta name="description" content="Make a trail poster and choose which parts of the route to leave out before sharing.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
+  <link rel="stylesheet" href="tour.css">
+  <script src="tour.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="kicker">
+      <span class="tour">Quick tour</span>
+      <span class="category">Outdoor routes</span>
+    </div>
+    <nav aria-label="Language">
+      <span lang="en" aria-current="page">English</span>
+      <a lang="zh-Hans" hreflang="zh-Hans" href="zh.html">简体中文</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Switchback Ink</h1>
+        <p>Make a trail poster and choose which parts of the route to leave out before sharing.</p>
+      </div>
+      <a class="launch" href="../">Open app <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="walkthrough">
+      <figure>
+        <div class="screen">
+          <video id="demo" width="1920" height="1080" poster="poster.jpg" src="demo.mp4"
+                 controls playsinline preload="none" aria-label="Switchback Ink · Quick tour">
+            <track kind="captions" srclang="en" label="English" src="en.vtt" default>
+            <track kind="captions" srclang="zh-Hans" label="简体中文" src="zh.vtt">
+          </video>
+          <img src="poster.jpg" width="1920" height="1080" alt="An orange trail across the illustrated blue mountains of Silver Pass, with an elevation profile below." hidden>
+        </div>
+        <figcaption>
+          <span class="captions"><span aria-hidden="true">CC</span> English · 简体中文</span>
+          <a href="poster.jpg">View still <span aria-hidden="true">↗</span></a>
+        </figcaption>
+        <p id="unavailable" class="message" tabindex="-1" role="status" hidden>Video unavailable. Follow the written steps in Chapters.</p>
+        <p id="missing-track" class="message" role="status" hidden>A caption track is unavailable. Each chapter includes written instructions.</p>
+      </figure>
+
+      <section aria-labelledby="chapters" data-play="Play from">
+        <div class="section-heading">
+          <h2 id="chapters">Chapters</h2>
+          <span class="duration">0:16</span>
+        </div>
+        <ol role="list">
+          <li>
+            <h3 data-start="0.000"><span class="time">0:00</span> Follow the trail</h3>
+            <p>Start with the <strong>Silver Pass</strong> sample. Move along the elevation profile to find the corresponding point on the poster.</p>
+          </li>
+          <li>
+            <h3 data-start="2.938"><span class="time">0:02</span> Try a new layout</h3>
+            <p>In <strong>Design</strong>, try portrait format with <strong>Blue hour</strong>. Switch to <strong>Juniper</strong>, then return to landscape.</p>
+          </li>
+          <li>
+            <h3 data-start="6.935"><span class="time">0:06</span> Hide part of the route</h3>
+            <p>Open <strong>Privacy</strong> and trim both ends. Choose <strong>Add zone</strong> and position the circle over a place to exclude.</p>
+          </li>
+          <li>
+            <h3 data-start="11.634"><span class="time">0:11</span> Inspect the public view</h3>
+            <p>Check the gaps in the public preview. In <strong>Export</strong>, choose <strong>SVG</strong> for vector artwork or <strong>PNG</strong> for an image.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Private projects keep the full route. A public GPX still contains exact coordinates for visible points.</p>
+    <div>
+      <a href="https://github.com/cobalt-otter/switchback-ink">Source code</a>
+      <a href="https://github.com/cobalt-otter/switchback-ink/releases/tag/v0.1.0">Download <span>v0.1.0</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111419">
+  <title>Switchback Ink · 快速上手</title>
+  <meta name="description" content="把徒步轨迹做成海报，分享前选好哪些路段需要隐藏。">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
+  <link rel="stylesheet" href="tour.css">
+  <script src="tour.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="kicker">
+      <span class="tour">快速上手</span>
+      <span class="category">户外轨迹</span>
+    </div>
+    <nav aria-label="语言">
+      <a lang="en" hreflang="en" href="./">English</a>
+      <span lang="zh-Hans" aria-current="page">简体中文</span>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Switchback Ink</h1>
+        <p>把徒步轨迹做成海报，分享前选好哪些路段需要隐藏。</p>
+      </div>
+      <a class="launch" href="../">打开应用 <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="walkthrough">
+      <figure>
+        <div class="screen">
+          <video id="demo" width="1920" height="1080" poster="poster.jpg" src="demo.mp4"
+                 controls playsinline preload="none" aria-label="Switchback Ink · 快速上手">
+            <track kind="captions" srclang="en" label="English" src="en.vtt">
+            <track kind="captions" srclang="zh-Hans" label="简体中文" src="zh.vtt" default>
+          </video>
+          <img src="poster.jpg" width="1920" height="1080" alt="Silver Pass 海报中，橙色路线穿过蓝色群山插画，下方是海拔剖面图。" hidden>
+        </div>
+        <figcaption>
+          <span class="captions"><span aria-hidden="true">CC</span> 简体中文 · 英语</span>
+          <a href="poster.jpg">查看静帧 <span aria-hidden="true">↗</span></a>
+        </figcaption>
+        <p id="unavailable" class="message" tabindex="-1" role="status" hidden>视频无法播放。请参阅各步骤的文字说明。</p>
+        <p id="missing-track" class="message" role="status" hidden>部分字幕无法加载。每个步骤均附有文字说明。</p>
+      </figure>
+
+      <section aria-labelledby="chapters" data-play="从此处播放">
+        <div class="section-heading">
+          <h2 id="chapters">操作步骤</h2>
+          <span class="duration">0:16</span>
+        </div>
+        <ol role="list">
+          <li>
+            <h3 data-start="0.000"><span class="time">0:00</span> 沿路线查看海拔</h3>
+            <p>打开 <strong>Silver Pass</strong> 示例。在海拔剖面图上移动指针，查看海报上对应的路线位置。</p>
+          </li>
+          <li>
+            <h3 data-start="2.938"><span class="time">0:02</span> 切换配色和版式</h3>
+            <p>在 <strong>Design</strong> 中选择 <strong>Blue hour</strong> 配色，试试竖版。接着将配色切换到 <strong>Juniper</strong>，再切回横版。</p>
+          </li>
+          <li>
+            <h3 data-start="6.935"><span class="time">0:06</span> 隐藏部分轨迹</h3>
+            <p>打开 <strong>Privacy</strong>，裁去路线的首尾两段。选择 <strong>Add zone</strong>，将圆形区域移到想要隐藏的地点。</p>
+          </li>
+          <li>
+            <h3 data-start="11.634"><span class="time">0:11</span> 核对公开预览</h3>
+            <p>检查公开预览中的路线缺口。打开 <strong>Export</strong>，选择 <strong>SVG</strong> 导出矢量图，或选择 <strong>PNG</strong> 保存图片。</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>私人工程文件保留完整路线。即使是公开版 GPX，也含有可见轨迹点的精确坐标。</p>
+    <div>
+      <a href="https://github.com/cobalt-otter/switchback-ink">源代码</a>
+      <a href="https://github.com/cobalt-otter/switchback-ink/releases/tag/v0.1.0">下载 <span>v0.1.0</span></a>
+    </div>
+  </footer>
+</body>
+</html>
